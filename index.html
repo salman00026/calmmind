@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CalmMind – Mental Health Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>CalmMind</h1>
+        <p>Your pocket mental health companion</p>
+      </header>
+
+      <main class="app-main">
+        <!-- BREATHE TAB -->
+        <section id="tab-breathe" class="tab-panel active" aria-labelledby="nav-breathe">
+          <h2>Deep Breathing</h2>
+          <p class="subtitle">
+            Follow the circle. Inhale as it grows, exhale as it shrinks. Try at least 5 cycles.
+          </p>
+          <div class="breathe-card">
+            <div class="breathe-visual">
+              <div id="breathe-circle" class="breathe-circle"></div>
+              <div id="breathe-text" class="breathe-text">Tap Start</div>
+            </div>
+            <div class="breathe-controls">
+              <label class="field">
+                <span>Cycle length</span>
+                <select id="breathe-speed">
+                  <option value="8">Calm (8s)</option>
+                  <option value="6">Balanced (6s)</option>
+                  <option value="4">Quick (4s)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Number of cycles</span>
+                <select id="breathe-cycles">
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                </select>
+              </label>
+              <button id="breathe-start" class="btn primary">Start Session</button>
+              <button id="breathe-stop" class="btn ghost" disabled>Stop</button>
+              <p id="breathe-status" class="status-text"></p>
+            </div>
+          </div>
+          <div class="tip-card">
+            <h3>Why deep breathing?</h3>
+            <p>
+              Slow, deep breathing activates your parasympathetic nervous system, which tells your body
+              it’s safe and helps reduce anxiety and stress.
+            </p>
+          </div>
+        </section>
+
+        <!-- JOURNAL TAB -->
+        <section id="tab-journal" class="tab-panel" aria-labelledby="nav-journal" hidden>
+          <h2>Journal</h2>
+          <p class="subtitle">
+            Write freely. This is just for you. Your entries stay on this device only.
+          </p>
+          <div class="journal-layout">
+            <div class="journal-editor-card">
+              <label class="field">
+                <span>Title</span>
+                <input id="journal-title" type="text" placeholder="A quick check-in..." />
+              </label>
+              <label class="field">
+                <span>How are you feeling?</span>
+                <div class="mood-chips" id="journal-moods">
+                  <button type="button" data-mood="😊">Calm</button>
+                  <button type="button" data-mood="😟">Anxious</button>
+                  <button type="button" data-mood="😔">Low</button>
+                  <button type="button" data-mood="😡">Frustrated</button>
+                  <button type="button" data-mood="💪">Motivated</button>
+                </div>
+              </label>
+              <label class="field">
+                <span>Your thoughts</span>
+                <textarea
+                  id="journal-body"
+                  rows="6"
+                  placeholder="Write whatever is on your mind. You don't need to make it perfect."
+                ></textarea>
+              </label>
+              <div class="journal-actions">
+                <button id="journal-save" class="btn primary">Save entry</button>
+                <button id="journal-clear" class="btn ghost">Clear</button>
+              </div>
+              <p id="journal-status" class="status-text"></p>
+            </div>
+
+            <aside class="journal-list-card">
+              <div class="journal-list-header">
+                <h3>Your entries</h3>
+                <button id="journal-delete-all" class="link-button">Delete all</button>
+              </div>
+              <ul id="journal-list" class="journal-list"></ul>
+              <p class="muted-text" id="journal-empty-msg">No entries yet. Your first one can be just 1 sentence.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- LEARN TAB -->
+        <section id="tab-learn" class="tab-panel" aria-labelledby="nav-learn" hidden>
+          <h2>Learn</h2>
+          <p class="subtitle">
+            Short, friendly lessons about anxiety, low mood, stress, and self‑care. These are educational and
+            not a replacement for professional help.
+          </p>
+          <div class="lesson-grid" id="lesson-grid">
+            <!-- Lessons are injected by JS -->
+          </div>
+        </section>
+
+        <!-- STATS TAB -->
+        <section id="tab-stats" class="tab-panel" aria-labelledby="nav-stats" hidden>
+          <h2>Stats</h2>
+          <p class="subtitle">
+            Track how often you breathe, journal, and learn. Progress is stored only on this device.
+          </p>
+
+          <div class="stats-range" id="stats-range">
+            <button type="button" class="pill active" data-range="1">Today</button>
+            <button type="button" class="pill" data-range="7">Last 7 days</button>
+            <button type="button" class="pill" data-range="30">Last 30 days</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card stats-card">
+              <h3>Deep Breathing</h3>
+              <p class="muted-text">Sessions in this period</p>
+              <p id="stats-breathe-count" class="stats-number">0</p>
+            </div>
+
+            <div class="card stats-card">
+              <h3>Journal</h3>
+              <p class="muted-text">Entries saved in this period</p>
+              <p id="stats-journal-count" class="stats-number">0</p>
+            </div>
+
+            <div class="card stats-card">
+              <h3>Learn</h3>
+              <p class="muted-text">Lessons opened in this period</p>
+              <p id="stats-lesson-count" class="stats-number">0</p>
+            </div>
+
+            <div class="card stats-card">
+              <h3>Total check‑ins</h3>
+              <p class="muted-text">All activities in this period</p>
+              <p id="stats-total-count" class="stats-number">0</p>
+            </div>
+          </div>
+
+          <div class="card stats-note">
+            <p class="muted-text">
+              These numbers are here to gently highlight your effort, not to judge you. Even one small
+              check‑in counts.
+            </p>
+            <p id="stats-last-activity" class="muted-text stats-last-activity"></p>
+          </div>
+        </section>
+
+        <!-- ABOUT TAB -->
+        <section id="tab-about" class="tab-panel" aria-labelledby="nav-about" hidden>
+          <h2>About CalmMind</h2>
+          <p class="subtitle">A quick note from the creator and how to get the most out of this space.</p>
+
+          <div class="card about-card">
+            <h3>Hi, I’m Salman Jalil 👋</h3>
+            <p>
+              I built CalmMind as a gentle companion for anyone who needs a moment to breathe, reflect, or
+              learn. It's not a cure or a replacement for therapy—just a supportive corner you can open any
+              time.
+            </p>
+            <p>
+              I’m passionate about mental wellbeing and wanted something that feels peaceful, private
+              (everything stays on your device), and easy to revisit when life gets loud.
+              I am also studying Psycology So I decide to build this app as a project to help me learn more about the topics that I a learned and to helps other learn about mental health.
+            </p>
+          </div>
+
+          <div class="card about-card">
+            <h3>How to use CalmMind</h3>
+            <ul class="about-list">
+              <li>Start with a few deep breaths to calm your body.</li>
+              <li>Write freely in the journal—no rules, no judgment.</li>
+              <li>Read a short lesson when you want gentle guidance.</li>
+              <li>Check your stats to see how often you showed up for yourself.</li>
+            </ul>
+            <p class="muted-text">
+              Tip: add CalmMind to your phone’s home screen or bookmark it so it’s always nearby.
+            </p>
+          </div>
+
+          <div class="card about-card">
+            <h3>Need immediate help?</h3>
+            <p class="muted-text">
+              CalmMind is a supportive tool, not a crisis service. If you ever feel unsafe or overwhelmed,
+              please reach out to a trusted person, local emergency number, or a crisis helpline right away.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- BOTTOM NAV -->
+      <nav class="tab-nav" aria-label="Main navigation">
+        <button class="tab-nav-item active" data-target="breathe" id="nav-breathe">
+          <span class="icon">🫁</span>
+          <span>Breathe</span>
+        </button>
+        <button class="tab-nav-item" data-target="journal" id="nav-journal">
+          <span class="icon">✏️</span>
+          <span>Journal</span>
+        </button>
+        <button class="tab-nav-item" data-target="learn" id="nav-learn">
+          <span class="icon">📚</span>
+          <span>Learn</span>
+        </button>
+        <button class="tab-nav-item" data-target="stats" id="nav-stats">
+          <span class="icon">📈</span>
+          <span>Stats</span>
+        </button>
+        <button class="tab-nav-item" data-target="about" id="nav-about">
+          <span class="icon">ℹ️</span>
+          <span>About</span>
+        </button>
+      </nav>
+    </div>
+
+    <footer class="app-footer">
+      <p>
+        This app is for support and education only and is <strong>not</strong> a substitute for professional
+        mental health care. If you are in crisis, please contact your local emergency number or helpline.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
